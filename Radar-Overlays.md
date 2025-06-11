@@ -5,23 +5,28 @@ You can view this example class [here](https://github.com/RealDarkStudios/PMWeat
 <img src="https://github.com/user-attachments/assets/06f76964-8118-46c0-9fcb-67e3a4b7efbf" width=50%>
 
 
-To create a Radar Overlay, you first must create the method that will actually render the objects on the radar.
-In this example, I have placed this method in a new `ExampleOverlay` class.
+To create a Radar Overlay, you first must create a class that implements `IRadarOverlay` 
+In this example, I have created the `ExampleOverlay` class.
 
 ```java
-public class ExampleOverlay {
-    public static void render(BlockEntity blockEntity, float partialTicks, PoseStack poseStack, MultiBufferSource multiBufferSource,
-                              int combinedLightIn, int combinedOverlayIn, BufferBuilder bufferBuilder) {
-        // render code goes here
+public class ExampleOverlay implements IRadarOverlay {
+    @Override
+    public static void render(RenderData renderData, BufferBuilder bufferBuilder) {
+        // Render code goes here
+    }
+
+    @Override
+    public String getModID() {
+        // Replace with your mod id
+        return PMWeatherAPI.MODID + "_test";
     }
 }
 ```
 
-The render method **must** have all the shown parameters
-
 Next, we will write the actual code inside the render method:
 
 ```java
+BlockEntity blockEntity = renderData.blockEntity();
 BlockPos pos = blockEntity.getBlockPos();
 Storms.get(blockEntity.getLevel()).forStormNearBlock(pos, 2048,
     s -> renderStormMarker(bufferBuilder, s.position.add(-pos.getX(), -pos.getY(), -pos.getZ())));
@@ -40,12 +45,17 @@ private static void renderStormMarker(BufferBuilder bufferBuilder, Vec3 relative
     bufferBuilder.addVertex(topLeft).setColor(color).addVertex(bottomLeft).setColor(color).addVertex(bottomRight).setColor(color).addVertex(topRight).setColor(color);
 }
 ```
-
 The actual rendering code for the dots mimics how PMWeather draws the red dot at the center of the radar.
 
-After you write your render function, you must register it to `RadarOverlays` as such:
+Before your overlay renders onto the radar, you must create an IRadarOverlay instance:
 ```java
-RadarOverlays.registerOverlay(ResourceLocation.fromNamespaceAndPath(MODID, "example"), ExampleOverlay::render);
+// in ExampleOverlay.java
+public static final ExampleOverlay INSTANCE = new ExampleOverlay();
+```
+And you must register it to `RadarOverlays` as such:
+```java
+// preferably in a client initializer
+RadarOverlays.registerOverlay(() -> ExampleOverlay.INSTANCE);
 ```
 
 Viola! You have just created an overlay that will update on the radar!
