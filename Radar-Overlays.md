@@ -26,10 +26,13 @@ public class ExampleOverlay implements IRadarOverlay {
 Next, we will write the actual code inside the render method:
 
 ```java
-BlockEntity blockEntity = renderData.blockEntity();
-BlockPos pos = blockEntity.getBlockPos();
-Storms.get(blockEntity.getLevel()).forStormNearBlock(pos, 2048,
-    s -> renderStormMarker(bufferBuilder, s.position.add(-pos.getX(), -pos.getY(), -pos.getZ())));
+@Override
+public static void render(RenderData renderData, BufferBuilder bufferBuilder) {
+    BlockEntity blockEntity = renderData.blockEntity();
+    BlockPos pos = blockEntity.getBlockPos();
+    Storms.get(blockEntity.getLevel()).forStormNearBlock(pos, 2048,
+        s -> renderStormMarker(bufferBuilder, s.position.add(-pos.getX(), -pos.getY(), -pos.getZ())));
+}
 ```
 In this case, I am deferring the render call to a `renderStormMarker` method (and normalizing the position to be relative to the radar):
 ```java
