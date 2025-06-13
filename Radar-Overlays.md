@@ -30,11 +30,15 @@ Next, we will write the actual code inside the render method:
 public static void render(RenderData renderData, BufferBuilder bufferBuilder) {
     BlockEntity blockEntity = renderData.blockEntity();
     BlockPos pos = blockEntity.getBlockPos();
-    Storms.get(blockEntity.getLevel()).forStormNearBlock(pos, 2048,
+    Storms.client().forStormNearBlock(pos, 2048,
         s -> renderStormMarker(bufferBuilder, s.position.add(-pos.getX(), -pos.getY(), -pos.getZ())));
 }
 ```
+
+If you plan on displaying information from [[Nearby Storms|Nearby Storm Detection]] or [[Nearby Radars|Nearby Radar Detection]], use their `#client()` method
+
 In this case, I am deferring the render call to a `renderStormMarker` method (and normalizing the position to be relative to the radar):
+
 ```java
 private static void renderStormMarker(BufferBuilder bufferBuilder, Vec3 relative) {
     float resolution = ClientConfig.radarResolution;
