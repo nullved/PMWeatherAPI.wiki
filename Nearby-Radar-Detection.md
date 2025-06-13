@@ -7,7 +7,7 @@ To get nearby radars, you first need a `NearbyRadars` instance, which you can ob
 NearbyRadars radars = NearbyRadars.get(level);
 
 // If you are on the client-side, use this instead
-NearbyRadars radar = NearbyRadars.client();
+NearbyRadars radarsClient = NearbyRadars.client();
 ```
 
 Then, you can use your `NearbyRadars` instance:
