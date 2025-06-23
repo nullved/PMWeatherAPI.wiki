@@ -61,10 +61,18 @@ Before your overlay renders onto the radar, you must create an IRadarOverlay ins
 // in ExampleOverlay.java
 public static final ExampleOverlay INSTANCE = new ExampleOverlay();
 ```
+
 And you must register it to `RadarOverlays` as such:
 ```java
 // preferably in a client initializer
 RadarOverlays.registerOverlay(() -> ExampleOverlay.INSTANCE);
 ```
+
+If you need to pass additional arguments to your overlay, you can add another argument with a `Supplier<Object[]>`:
+```java
+RadarOverlays.registerOverlay(() -> ExampleOverlay.INSTANCE, () -> new Object[] {true, 1, 500.0f});
+```
+Your arguments will then be passed to your `#render` method
+
 
 Viola! You have just created an overlay that will update on the radar!
