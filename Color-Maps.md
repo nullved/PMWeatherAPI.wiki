@@ -26,6 +26,17 @@ ColorMap.Builder builder = builder
     .addPoint(new Color(0xC21C72), 70.0F)
 ```
 
+There are also two additional methods you can call depending on your needs:
+```java
+// Values greater than an override threshold will use that color.
+// Values equal to an override threshold will use the previous colors.
+builder.overrideModeGreater();
+
+// Sets the resolution of the lookup table. 
+// Defaults to 0.1F by default.
+builder.lookupResolution(0.1F)
+```
+
 To finish the builder, call `#build`
 ```java
 ColorMap reflectivity = builder.build(Color.WHITE, 70.0F)
