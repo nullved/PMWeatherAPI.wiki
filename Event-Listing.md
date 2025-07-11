@@ -9,6 +9,6 @@ PMWeatherAPI adds several new events that you can listen to. They are:
   - VorticyEvent.Dead
 
 Client-side:
-- LightingEvent
+- LightningEvent
 
 You can view the documentation for each command in the Javadocs (which you can view in your IDE or from the Maven)
