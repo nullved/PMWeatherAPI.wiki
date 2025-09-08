@@ -54,7 +54,7 @@ private static void renderStormMarker(BufferBuilder bufferBuilder, Vec3 relative
 ```
 The actual rendering code for the dots mimics how PMWeather draws the red dot at the center of the radar.
 
-There are also some utility methods available to use, such as `#getRadarMode` and `#renderText`.
+There are also some utility methods available to use, such as `#getRadarMode`, `#renderText`, and `#renderTexture`.
 
 Before your overlay renders onto the radar, you must create an IRadarOverlay instance:
 ```java
