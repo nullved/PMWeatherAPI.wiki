@@ -1,3 +1,5 @@
+> ⚠️ Warning: This Wiki page is **out of date** since 0.16.1.0-rc2!
+
 Radar Overlays are used to render things on the radar. In this example, you will be creating an overlay like this that displays a gray dot at the location of storms.
 
 You can view this example class [here](https://github.com/RealDarkStudios/PMWeatherAPI/blob/master/src/main/java/net/nullved/pmweatherapi/example/ExampleOverlay.java)
