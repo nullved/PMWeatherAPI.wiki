@@ -4,13 +4,33 @@
 
 ## Welcome to the PMWeatherAPI wiki!
 
+> ⚠️ This API is currently experimental due to PMWeather still being in alpha. **Bugs should be expected**.
+> The API will aim to stay updated with PMWeather as closely as possible.
+
 This wiki is here to help you develop your PMWeather addon.
 
 **This API is NOT officially endorsed by ProtoManly or any developer for PMWeather**
 
+Make sure you only use the API version that matches your PMWeather version (e.g., `0.16.4.X` works with `PMWeather 0.16.4` but may not work with other versions).
 
 ## Adding to your project
-In your `build.gradle`, add the following:
+In your `build.gradle`, add the following, where `<version>` is the version you want to target:
+
+**PMWeather**
+```groovy
+repositories {
+  maven {
+      name = "Modrinth"
+      url = "https://api.modrinth.com/maven"
+  }
+}
+
+dependencies {
+  implementation "maven.modrinth:protomanlys-weather:<version>-alpha"
+}
+```
+
+**PMWeatherAPI**
 ```groovy
 repositories {
   maven {
