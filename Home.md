@@ -43,3 +43,8 @@ dependencies {
   implementation "net.nullved:pmweatherapi:<version>"
 }
 ```
+
+## Next Steps
+First, consider looking at the [[Addon System|The-AddonHelper-System]] (from PMWeather).
+
+Then, look at the sidebar to see all of the features PMWeatherAPI offers.
