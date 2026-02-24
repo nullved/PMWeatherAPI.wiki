@@ -3,22 +3,22 @@ The Storm Builder is an easy way to create and spawn Storms in the level.
 To start creating a storm, use any of the following:
 ```java
 // Assuming WeatherHandler `weatherHandler`
-StormBuilder fromWeatherHandler = new StormBuilder(weatherHandler, Type.SUPERCELL, Vec3.ZERO);
+StormBuilder fromWeatherHandler = new StormBuilder(weatherHandler, StormType.SUPERCELL, Vec3.ZERO);
 
 // Assuming Level `level`
-StormBuilder fromLevel = new StormBuilder(level, Type.SQUALL, Vec3.ZERO);
+StormBuilder fromLevel = new StormBuilder(level, StormType.SQUALL, Vec3.ZERO);
 
 // Assuming ResourceKey<Level> `dimension`
-StormBuilder fromDimension = new StormBuilder(dimension, Type.SUPERCELL, new Vec3(100, 0, 100));
+StormBuilder fromDimension = new StormBuilder(dimension, StormType.SUPERCELL, new Vec3(100, 0, 100));
 
 // Assuming Player 'player'
-StormBuilder fromPlayer = StormBuilder.atPlayer(Type.SQUALL, player);
+StormBuilder fromPlayer = StormBuilder.atPlayer(StormType.SQUALL, player);
 ```
 
 Once you have a `StormBuilder`, you can use any of the following methods:
 ```java
 // The default values of the function are shown as the parameters here
-StormBuilder builder = StormBuilder.atPlayer(Type.SUPERCELL, player)
+StormBuilder builder = StormBuilder.atPlayer(StormType.SUPERCELL, player)
     .velocity(new Vec3(100, 0, 100)) // Set the velocity of the storm
     .aimAtPlayer(player) // Do not aim at player and spawn at their position because it WILL NOT move. This is a known bug with PMWeather
     .aimAtAnyPlayer() // Aims at any nearby player
